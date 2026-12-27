@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Yağmurlu Dağ Yolu</title>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>İçərişəhər — 3D Sərbəst Sürüş</title>
 <meta name="claude:search" content="Tarayıcıda oynanan 3D araba sürüş oyunu. Yağmurlu, ağaçlı dağ yolunda turbo ile sürülür, az sayıda trafik aracı vardır.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -7,38 +7,12 @@ canvas{position:fixed;inset:0}#h{position:fixed;left:16px;top:calc(12px + env(sa
 button{position:fixed;width:68px;height:68px;border-radius:50%;border:2px solid #e8f1f280;background:#0006;color:inherit;font:inherit;touch-action:none}
 button.on{background:#ffb02e;color:#000}
 #m{position:fixed;inset:0;z-index:5;overflow:auto;touch-action:pan-y;background:#08141bcc;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 30px}#m[hidden]{display:none}
-#m button{position:static;display:block;width:100%;max-width:340px;height:auto;margin:10px auto;padding:14px;border-radius:12px;cursor:pointer}#m #go{background:#ffb02e;color:#000;font-size:20px}
-/* Yağmurlu Dağ Yolu - mobile polish */
-#h{z-index:3;min-width:185px;padding:12px 14px;border:1px solid #ffffff30;border-radius:16px;background:linear-gradient(145deg,#102936d9,#07131dcc);box-shadow:0 8px 28px #0006;backdrop-filter:blur(10px)}
-#v{font-size:clamp(30px,8vw,40px);font-weight:900;letter-spacing:-1.5px;color:#fff}
-.distance-row{display:flex;gap:6px;align-items:baseline;font-size:14px;color:#dce8ed}
-.distance-row strong{color:#fff}
-.distance-track{height:6px;margin-top:7px;border-radius:10px;background:#ffffff25;overflow:hidden}
-.distance-track i{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#ffb02e,#ffe08a);box-shadow:0 0 10px #ffb02e;transition:width .15s}
-button[data-k]{z-index:4;border:1px solid #ffffff80;box-shadow:0 5px 18px #0006,inset 0 1px #ffffff35;font-weight:800;backdrop-filter:blur(7px)}
-button[data-k]:active,button[data-k].on{transform:scale(.94);background:#ffb02e;color:#101820}
-#pauseBtn{z-index:4;position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:46px;height:46px;border-radius:14px;background:#071923b8;border:1px solid #ffffff70;font-size:22px;display:grid;place-items:center;box-shadow:0 5px 18px #0006;backdrop-filter:blur(8px)}
-#m{z-index:6;background:radial-gradient(ellipse at 50% 20%,#1c4050ef,#07121af5 70%);backdrop-filter:blur(8px)}
-#m h1{margin:22px 0 8px;font-size:clamp(27px,7vw,40px);letter-spacing:-1px;color:#fff;text-shadow:0 4px 20px #000}
-#m p{color:#d1e0e5}
-#m button{border:1px solid #ffffff35;box-shadow:0 5px 18px #0005}
-#m #go{border:0;box-shadow:0 7px 22px #ffb02e45}
-#cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:700px;margin:14px auto}
-#m #cars button{margin:0;min-height:58px;font-size:13px;background:#ffffff12}
-#pausePanel{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;background:#020a10b9;backdrop-filter:blur(9px);text-align:center}
-#pausePanel[hidden]{display:none}
-#pausePanel section{width:min(340px,100%);padding:24px;border:1px solid #ffffff35;border-radius:22px;background:linear-gradient(145deg,#173342,#091720);box-shadow:0 18px 60px #0009}
-#pausePanel h2{margin:0 0 8px;font-size:25px}
-#pausePanel p{color:#bfd0d8}
-#pausePanel button{position:static;display:block;width:100%;height:auto;margin:9px 0;padding:13px;border-radius:12px;background:#ffffff12}
-#pausePanel #resumeBtn{background:#ffb02e;color:#151515;border:0}
-@media(max-width:420px){#h{left:9px;top:calc(8px + env(safe-area-inset-top,0px));padding:9px 11px;min-width:160px}#v{font-size:30px}#w{width:126px!important;height:126px!important;left:8px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}button[data-k]{width:62px;height:62px}#cars{grid-template-columns:1fr 1fr;gap:6px}}
-</style></head><body>
-<div id="h"><div id="v">0 km/s</div><div style="font-size:26px;color:#ffc83d">Para: <span id="p">0</span> ₺</div><div class="distance-row">Bitişe: <strong><span id="f">1000</span> m</strong></div><div class="distance-track"><i id="distanceFill"></i></div><div>Turbo <progress id="t" max="1" value="1"></progress></div><small>Direksiyonu çevir, Gaz’a basılı tut</small></div>
+#m button{position:static;display:block;width:100%;max-width:340px;height:auto;margin:10px auto;padding:14px;border-radius:12px;cursor:pointer}#m #go{background:#ffb02e;color:#000;font-size:20px}</style></head><body>
+<div id="h"><div id="v">0 km/s</div><div style="font-size:26px;color:#ffc83d">Para: <span id="p">0</span> ₺</div><div>İçərişəhər: <span id="f">Sərbəst sürüş</span></div><div>Turbo <progress id="t" max="1" value="1"></progress></div><small>Direksiyonu çevir, Gaz’a basılı tut</small></div>
 <svg id="w" viewBox="-50 -50 100 100" aria-label="Direksiyon" style="position:fixed;left:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:150px;height:150px;touch-action:none;cursor:grab"><circle r="49" fill="#0005"/><circle r="42" fill="none" stroke="#1b1f22" stroke-width="12"/><circle r="48" fill="none" stroke="#e8f1f2" stroke-width="1.5"/><path d="M-40 0H40M0 0V40" stroke="#cfd6da" stroke-width="7"/><circle r="12" fill="#d8261c"/><rect x="-3" y="-48" width="6" height="12" fill="#ffb02e"/></svg>
-<button id="pauseBtn" aria-label="Oyunu duraklat">Ⅱ</button><button data-k="g" style="right:14px;bottom:24px">Gaz</button><button data-k="b" style="right:94px;bottom:24px">Fren</button><button data-k="t" style="right:14px;bottom:104px">Turbo</button>
-<div id="m"><h1>Yağmurlu Dağ Yolu</h1><p id="msg">Coin topla, yeni araba al.</p><h2>Paran: <span id="mp"></span> ₺</h2><div id="cars"></div><button id="go">Oyna</button></div>
-<div id="pausePanel" hidden><section><h2>Oyun dayandırıldı</h2><p>Hazır olanda davam et!</p><button id="resumeBtn">Davam et</button><button id="restartBtn">Yenidən başla</button><button id="menuBtn">Əsas menyu</button></section></div><div id="nojs" style="position:fixed;inset:0;z-index:9;display:flex;align-items:center;padding:24px;background:#101b22;font-size:22px;text-align:center">Oyun bu görüntüleyicide çalışmıyor. Dosyayı Chrome ile aç ya da oyunun linkini iste.</div>
+<button data-k="g" style="right:14px;bottom:24px">Gaz</button><button data-k="b" style="right:94px;bottom:24px">Fren</button><button data-k="t" style="right:14px;bottom:104px">Turbo</button>
+<div id="m"><h1>İçərişəhər — Açıq Dünya</h1><p id="msg">Qədim küçələrdə sərbəst sürüş. Qız qalası və qala divarlarını kəşf et.</p><h2>Paran: <span id="mp"></span> ₺</h2><div id="cars"></div><button id="go">Oyna</button></div>
+<div id="nojs" style="position:fixed;inset:0;z-index:9;display:flex;align-items:center;padding:24px;background:#101b22;font-size:22px;text-align:center">Oyun bu görüntüleyicide çalışmıyor. Dosyayı Chrome ile aç ya da oyunun linkini iste.</div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -61,7 +35,7 @@ function noise(x,y,p){const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*(3
 return m(m(hs(i,w(j)),hs(i+1,w(j)),u),m(hs(i,w(j+1)),hs(i+1,w(j+1)),u),v)}
 const fbm=(x,y,p)=>noise(x,y,p)*.55+noise(x*2,y*2,p*2)*.3+noise(x*4,y*4,p*4)*.15;
 const K=2*Math.PI/L,cx=s=>13*Math.sin(s*K*2)+6*Math.sin(s*K*5);
-const ground=(u,s)=>T.MathUtils.smoothstep(Math.abs(u),10,60)*(fbm(u*.02,s*.02,24)*55-6)-.06;
+const ground=(u,s)=>0;
 function strip(us,n,y,color){const p=[],uv=[],c=[],id=[],w=us.length;
 for(let j=0;j<=n;j++){const s=-300+(L+600)*j/n;for(let i=0;i<w;i++){const u=us[i],h=y(u,s);p.push(cx(s)+u,h,-s);uv.push(u/10+.5,s/10);
 if(color){const k=color(u,s,h);c.push(k.r,k.g,k.b)}if(i<w-1&&j<n){const a=j*w+i;id.push(a,a+1,a+w,a+1,a+w+1,a+w)}}}
@@ -155,15 +129,15 @@ v+=dt*(boost?30:key.g?car_now.acc:key.b?-32:-5);const max=car_now.max+(boost?24:
 const kb=(key.r?1:0)-(key.l?1:0);
 if(kb)turn=T.MathUtils.clamp(turn+kb*dt*7,-2,2);else if(grab===null)turn*=Math.exp(-dt*7);
 steer=turn/2;wh.style.transform=`rotate(${turn}rad)`;st+=(steer*.5-st)*Math.min(1,dt*10);
-h+=st*Math.min(v,22)*dt*.11;const slope=(cx(s+1)-cx(s-1))/2,road_h=Math.atan(slope);
+h+=st*Math.min(v,22)*dt*.11;const slope=0,road_h=0;
 if(Math.abs(steer)<.05)h+=(road_h-h)*dt*1.5;h=T.MathUtils.clamp(h,road_h-.9,road_h+.9);
-x+=Math.sin(h)*v*dt;s+=Math.cos(h)*v*dt;if(playing){run+=Math.cos(h)*v*dt;if(run>=1000)win()}
-let off=x-cx(s);if(Math.abs(off)>8){x=cx(s)+Math.sign(off)*8;v*=1-dt*2}
+x+=Math.sin(h)*v*dt;s+=Math.cos(h)*v*dt;if(playing){run+=Math.cos(h)*v*dt}
+let off=x-cx(s);if(Math.abs(x)>116||s<4||s>236){x=T.MathUtils.clamp(x,-116,116);s=T.MathUtils.clamp(s,4,236);v*=1-dt*2}
 if(!playing)v=0;
 for(const c of others){const cd=playing?dt:0;c.s+=c.v*cd;let d=((c.s-s+L/2)%L+L)%L-L/2;c.s=s+d;
 const px=cx(c.s)+c.lane;if(playing&&Math.abs(d)<4.4&&Math.abs(px-x)<2.1)crash()
 c.m.visible=d>-20&&d<220;c.m.position.set(px,0,-c.s);c.m.rotation.y=-Math.atan((cx(c.s+1)-cx(c.s-1))/2);c.m.wheels.forEach(w=>w.rotation.x-=c.v*cd/.45)}
-if(s>L){s-=L;eye.z+=L;others.forEach(c=>c.s-=L)}
+if(s<4||s>236){s=T.MathUtils.clamp(s,4,236);v*=.5}
 me.position.set(x,0,-s);me.rotation.set(0,-h,st*v*.0015);me.wheels.forEach(w=>w.rotation.x-=v*dt/.45);me.front.forEach(p=>p.rotation.y=-st);
 flames.forEach(f=>{f.visible=!!boost;f.scale.y=.7+R()*.6});
 eye.lerp(V(x-Math.sin(h)*8.5,3.6,-s+Math.cos(h)*8.5),1-Math.exp(-dt*9));eye.z=T.MathUtils.clamp(eye.z,-s-14,-s+14);
@@ -177,12 +151,12 @@ for(const c of coins){const d=((c.s-s+30)%L+L)%L-30,q=s+d,px=cx(q)+c.lane;
 if(d<-20)c.got=false;
 if(!c.got&&Math.abs(d)<2.6&&Math.abs(px-x)<1.9){c.got=true;money+=10;document.getElementById('p').textContent=money;try{localStorage.setItem('para',money)}catch(e){}}
 c.m.visible=!c.got&&d<250;c.m.position.set(px,1.1,-q);c.m.rotation.y=now/300}
-const fs=s+1000-run;gate.position.set(cx(fs),0,-fs);gate.visible=playing;
+const fs=s+1000-run;gate.position.set(999,0,999);gate.visible=false;
 near(s);
 if(!low){roadMesh.visible=rain.visible=false;ren.setRenderTarget(refl);ren.render(scene,mir)}
 roadMesh.visible=rain.visible=true;ren.setRenderTarget(rt);ren.render(scene,cam);
 post.uniforms.b.value=v*v*.000018+(boost?.04:0);ren.setRenderTarget(null);ren.render(ps,pc);
-if(frames%6==0){$('v').textContent=Math.round(v*3.6)+' km/s';$('t').value=tb;$('f').textContent=Math.max(0,Math.ceil(1000-run));const df=document.getElementById('distanceFill');if(df)df.style.width=(Math.min(1000,Math.max(0,run))/10)+'%'}}
+if(frames%6==0){$('v').textContent=Math.round(v*3.6)+' km/s';$('t').value=tb;$('f').textContent=Math.max(0,Math.ceil(1000-run))}}
 const CARS=[{n:'Kırmızı Başlangıç',c:0xd8261c,p:0,max:38,acc:14},{n:'Mavi Şimşek',c:0x1466e0,p:200,max:46,acc:17},{n:'Yeşil Canavar',c:0x18a84a,p:500,max:54,acc:21},{n:'Altın Efsane',c:0xe0a81a,p:1200,max:64,acc:26}];
 let run=0,playing=false,own=[0],sel=0;
 try{const d=JSON.parse(localStorage.getItem('garaj'));if(d){own=d.own;sel=d.sel}}catch(e){}
@@ -200,173 +174,82 @@ const flag=new T.Mesh(new T.BoxGeometry(17,1.8,.3),new T.MeshBasicMaterial({map:
 for(const gx of[-8.5,8.5]){const m=new T.Mesh(new T.BoxGeometry(.5,6.4,.5),glow(0xffb02e,1.5));m.position.set(gx,3.2,0);gate.add(m)}
 function win(){playing=false;stop();money+=100;try{localStorage.setItem('para',money)}catch(e){}$('msg').textContent='Bitişe ulaştın! 100 ₺ ödül kazandın.';menu();$('m').hidden=false}
 
-// ===== ICHERISHEHER OLD CITY MAP =====
-// Replace the mountain scenery with a compact, drivable Old Baku environment.
-land.visible=false;
-parts.forEach(part=>part.visible=false);
-// Cobblestone road texture.
-const cob=document.createElement('canvas'); cob.width=256; cob.height=256;
-const cc=cob.getContext('2d'); cc.fillStyle='#55504a'; cc.fillRect(0,0,256,256);
-for(let yy=0;yy<256;yy+=24){
-  const shift=(Math.floor(yy/24)%2)*18;
-  for(let xx=-24;xx<280;xx+=36){
-    const x=xx+shift, tone=66+Math.floor(hs(xx,yy)*34);
-    cc.fillStyle=`rgb(${tone},${tone-4},${tone-10})`;
-    cc.fillRect(x+1,yy+1,33,21);
-    cc.strokeStyle='rgba(20,18,16,.55)'; cc.lineWidth=2; cc.strokeRect(x+1,yy+1,33,21);
-  }
+// ===== ICERISHEHER OPEN-DISTRICT MAP =====
+// The original mountain scenery is hidden; a compact, explorable old-town district is built instead.
+land.visible=false; roadMesh.visible=false; parts.forEach(o=>o.visible=false); mist.forEach(o=>o.visible=false); rain.visible=false;
+scene.background=col(0x9eb7c5); scene.fog=new T.Fog(col(0x9eb7c5),180,390);
+sun.position.set(-70,130,70); sun.intensity=1.7;
+const cityMat=(c,r=.9)=>new T.MeshStandardMaterial({color:col(c),roughness:r});
+const stone=cityMat(0xb9a58a), pale=cityMat(0xd4c3a5), roof=cityMat(0x765044), dark=cityMat(0x493b32), roadMat=cityMat(0x555454), paving=cityMat(0x9b927f);
+const floor=new T.Mesh(new T.PlaneGeometry(260,260),paving);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.12,-120);floor.receiveShadow=true;scene.add(floor);
+// Intersecting narrow streets create a small free-roam grid, enclosed by the historic wall.
+for(let q=-120;q<=120;q+=40){let a=new T.Mesh(new T.PlaneGeometry(12,250),roadMat);a.rotation.x=-Math.PI/2;a.position.set(q,.005,-120);scene.add(a);let b=new T.Mesh(new T.PlaneGeometry(250,12),roadMat);b.rotation.x=-Math.PI/2;b.position.set(0,.008,-120-q);scene.add(b);
+ for(let k=-120;k<=120;k+=8){let seam=new T.Mesh(new T.BoxGeometry(.12,.025,.12),cityMat(0x77736c));seam.position.set(q+6,.025,-120-k);scene.add(seam)}}
+function block(x,z,w,d,height,c=0xbca98e){const g=new T.Group();const body=new T.Mesh(new T.BoxGeometry(w,height,d),cityMat(c));body.position.y=height/2;body.castShadow=body.receiveShadow=true;g.add(body);
+ const r=new T.Mesh(new T.ConeGeometry(Math.max(w,d)*.72,1.5,4),roof);r.rotation.y=Math.PI/4;r.position.y=height+.65;g.add(r);
+ // small dark windows and a wooden door on the street-facing side
+ for(let yy=2.1;yy<height-0.5;yy+=2.2)for(let xx=-w/2+1.2;xx<w/2-.5;xx+=2.4){let win=new T.Mesh(new T.BoxGeometry(.85,1.05,.09),dark);win.position.set(xx,yy,d/2+.055);g.add(win)}
+ let door=new T.Mesh(new T.BoxGeometry(1.15,2,.14),cityMat(0x543626));door.position.set(0,1,d/2+.09);g.add(door);g.position.set(x,0,z);scene.add(g);return g}
+// Dense irregular historic blocks beside the lanes; intersections remain open for driving.
+for(let ix=-2;ix<=2;ix++)for(let iz=-5;iz<=0;iz++){
+ let bx=ix*40,bz=-120+iz*40;
+ if(Math.abs(ix)===2||Math.abs(iz)===5)continue;
+ const offsets=[[-12,-12,11,11], [12,-12,10,12],[-12,12,12,10],[12,12,11,11]];
+ offsets.forEach((o,j)=>{if(((ix*7+iz*11+j*3)%5)!==0)block(bx+o[0],bz+o[1],o[2],o[3],8+((ix+iz+j+20)%3)*2, [0xbca98e,0xc9b99d,0xa99176,0xd0bea0][j])})
 }
-const cobTex=new T.CanvasTexture(cob); cobTex.wrapS=cobTex.wrapT=T.RepeatWrapping; cobTex.repeat.set(2,18); cobTex.anisotropy=8;
-road.map=cobTex; road.color.set(0xffffff); road.roughness=.92; road.metalness=0; road.needsUpdate=true;
-// Flat stone base around the winding street.
-const cityBase=new T.Mesh(new T.PlaneGeometry(190,1900),new T.MeshStandardMaterial({color:0x777064,roughness:1}));
-cityBase.rotation.x=-Math.PI/2; cityBase.position.set(0,-.16,-600); cityBase.receiveShadow=true; scene.add(cityBase);
-const stone=(c=0xb69f7d)=>new T.MeshStandardMaterial({color:c,roughness:.94});
-const wallMat=stone(0xb5a184),lightStone=stone(0xc7b18e),darkStone=stone(0x88745c);
-const detailMat=stone(0x594b3d),roofMat=stone(0x77634e),windowMat=new T.MeshStandardMaterial({color:0x25343b,roughness:.6});
-const box=(parent,w,h,d,mat,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
-const cityGroup=new T.Group(); scene.add(cityGroup);
-// Dense low-rise limestone houses along both sides of the street.
-for(let s0=-170,idx=0;s0<1250;s0+=23,idx++){
-  for(const side of [-1,1]){
-    const u=side*(14.5+(idx%3)*1.7);
-    const g=new T.Group(); g.position.set(cx(s0)+u,0,-s0);
-    g.rotation.y=-Math.atan((cx(s0+1)-cx(s0-1))/2);
-    const w=7+(idx%4)*1.4, d=10+(idx%3)*2, h=7+(idx%5)*1.1;
-    const body=box(g,w,h,d,idx%4===0?lightStone:wallMat,0,h/2,0);
-    box(g,w+.35,.45,d+.35,roofMat,0,h+.2,0);
-    // Parapet and small roof details.
-    box(g,w+.55,.55,.35,darkStone,0,h+.62,-d/2);
-    // Road-facing façade: door, windows, balconies.
-    const front=-side*(d/2+.04);
-    box(g,1.35,2.35,.12,detailMat,0,1.2,front);
-    for(const wx of [-w*.29,w*.29]){
-      box(g,1.05,1.35,.13,windowMat,wx,h*.62,front-.015);
-      box(g,1.25,.16,.22,lightStone,wx,h*.62+.78,front-.05);
-      box(g,.12,1.5,.18,detailMat,wx,h*.62,front-.06);
-    }
-    if(idx%3===0){box(g,w*.55,.18,1.1,darkStone,0,3.5,front-side*.45);box(g,w*.55,.16,.18,lightStone,0,3.25,front-side*.45)}
-    // A few arched roofline accents and chimneys.
-    if(idx%4===0){const chimney=box(g,.65,1.4,.65,darkStone,w*.28,h+1,0);chimney.rotation.y=.15}
-    cityGroup.add(g);
-  }
+// Landmark: Maiden Tower-inspired cylindrical stone tower in a small plaza.
+const tower=new T.Group();const towerBody=new T.Mesh(new T.CylinderGeometry(8,9,24,20),stone);towerBody.position.y=12;towerBody.castShadow=true;tower.add(towerBody);
+for(let y=4;y<22;y+=5){const band=new T.Mesh(new T.TorusGeometry(8.2,.22,6,32),dark);band.rotation.x=Math.PI/2;band.position.y=y;tower.add(band)}
+const towerTop=new T.Mesh(new T.CylinderGeometry(8.5,8.5,1.2,20),roof);towerTop.position.y=24;tower.add(towerTop);tower.position.set(-18,0,-38);scene.add(tower);
+// Landmark: palace courtyard and domed hall.
+const palace=block(45,-165,34,27,10,0xc8b696);
+const dome=new T.Mesh(new T.SphereGeometry(8,18,12,0,Math.PI*2,0,Math.PI/2),cityMat(0x718078));dome.position.set(45,10,-165);scene.add(dome);
+// Historic outer defensive wall and corner towers.
+for(let i=0;i<4;i++){let wall=new T.Mesh(new T.BoxGeometry(i%2?245:1.8,12,i%2?1.8:245),stone);wall.position.set(0,6,-120);scene.add(wall)}
+for(const [x,z] of [[-120,-240],[120,-240],[-120,0],[120,0]]){let t=new T.Mesh(new T.CylinderGeometry(4,4,16,12),pale);t.position.set(x,8,z);scene.add(t)}
+// Spawn at a central open lane and keep the vehicle inside the 240m district.
+x=3.5;s=120;h=0;run=0;
+// City bounds replace the mountain-road shoulder clamp.
+
+
+// ===== ICERISHEHER OPEN-DISTRICT MAP =====
+// The original mountain scenery is hidden; a compact, explorable old-town district is built instead.
+land.visible=false; roadMesh.visible=false; parts.forEach(o=>o.visible=false); mist.forEach(o=>o.visible=false); rain.visible=false;
+scene.background=col(0x9eb7c5); scene.fog=new T.Fog(col(0x9eb7c5),180,390);
+sun.position.set(-70,130,70); sun.intensity=1.7;
+const cityMat=(c,r=.9)=>new T.MeshStandardMaterial({color:col(c),roughness:r});
+const stone=cityMat(0xb9a58a), pale=cityMat(0xd4c3a5), roof=cityMat(0x765044), dark=cityMat(0x493b32), roadMat=cityMat(0x555454), paving=cityMat(0x9b927f);
+const floor=new T.Mesh(new T.PlaneGeometry(260,260),paving);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.12,-120);floor.receiveShadow=true;scene.add(floor);
+// Intersecting narrow streets create a small free-roam grid, enclosed by the historic wall.
+for(let q=-120;q<=120;q+=40){let a=new T.Mesh(new T.PlaneGeometry(12,250),roadMat);a.rotation.x=-Math.PI/2;a.position.set(q,.005,-120);scene.add(a);let b=new T.Mesh(new T.PlaneGeometry(250,12),roadMat);b.rotation.x=-Math.PI/2;b.position.set(0,.008,-120-q);scene.add(b);
+ for(let k=-120;k<=120;k+=8){let seam=new T.Mesh(new T.BoxGeometry(.12,.025,.12),cityMat(0x77736c));seam.position.set(q+6,.025,-120-k);scene.add(seam)}}
+function block(x,z,w,d,height,c=0xbca98e){const g=new T.Group();const body=new T.Mesh(new T.BoxGeometry(w,height,d),cityMat(c));body.position.y=height/2;body.castShadow=body.receiveShadow=true;g.add(body);
+ const r=new T.Mesh(new T.ConeGeometry(Math.max(w,d)*.72,1.5,4),roof);r.rotation.y=Math.PI/4;r.position.y=height+.65;g.add(r);
+ // small dark windows and a wooden door on the street-facing side
+ for(let yy=2.1;yy<height-0.5;yy+=2.2)for(let xx=-w/2+1.2;xx<w/2-.5;xx+=2.4){let win=new T.Mesh(new T.BoxGeometry(.85,1.05,.09),dark);win.position.set(xx,yy,d/2+.055);g.add(win)}
+ let door=new T.Mesh(new T.BoxGeometry(1.15,2,.14),cityMat(0x543626));door.position.set(0,1,d/2+.09);g.add(door);g.position.set(x,0,z);scene.add(g);return g}
+// Dense irregular historic blocks beside the lanes; intersections remain open for driving.
+for(let ix=-2;ix<=2;ix++)for(let iz=-5;iz<=0;iz++){
+ let bx=ix*40,bz=-120+iz*40;
+ if(Math.abs(ix)===2||Math.abs(iz)===5)continue;
+ const offsets=[[-12,-12,11,11], [12,-12,10,12],[-12,12,12,10],[12,12,11,11]];
+ offsets.forEach((o,j)=>{if(((ix*7+iz*11+j*3)%5)!==0)block(bx+o[0],bz+o[1],o[2],o[3],8+((ix+iz+j+20)%3)*2, [0xbca98e,0xc9b99d,0xa99176,0xd0bea0][j])})
 }
-// Sidewalk edges and old-city boundary walls.
-for(let s0=-180;s0<1300;s0+=18){
-  for(const side of [-1,1]){
-    const x0=cx(s0)+side*9.1;
-    const curb=box(cityGroup,.55,.22,18,lightStone,x0,.02,-s0);
-    curb.rotation.y=-Math.atan((cx(s0+1)-cx(s0-1))/2);
-  }
-}
-// A distant perimeter wall with crenellations, framing the historic quarter.
-for(let s0=-160;s0<1260;s0+=28){
-  for(const side of [-1,1]){
-    const g=new T.Group();g.position.set(cx(s0)+side*62,0,-s0);g.rotation.y=-Math.atan((cx(s0+1)-cx(s0-1))/2);
-    box(g,2.4,6.5,29,wallMat,0,3.25,0);
-    for(let z=-12;z<=12;z+=4)box(g,2.8,1,1.5,lightStone,0,6.9,z);
-    cityGroup.add(g);
-  }
-}
-// Maiden Tower: recognizable cylindrical medieval silhouette beside the route.
-function makeMaidenTower(s0,u){
- const g=new T.Group();g.position.set(cx(s0)+u,0,-s0);cityGroup.add(g);
- const base=new T.Mesh(new T.CylinderGeometry(5.1,5.8,2.2,16),darkStone);base.position.y=1.1;base.castShadow=true;g.add(base);
- const shaft=new T.Mesh(new T.CylinderGeometry(4.2,5.1,19,16),lightStone);shaft.position.y=11.5;shaft.castShadow=true;shaft.receiveShadow=true;g.add(shaft);
- const crown=new T.Mesh(new T.CylinderGeometry(4.6,4.6,1.1,16),roofMat);crown.position.y=21.5;g.add(crown);
- for(let i=0;i<16;i++){const a=i*Math.PI/8;const slit=box(g,.35,2.2,.18,windowMat,Math.sin(a)*4.22,12.5,Math.cos(a)*4.22);slit.rotation.y=a}
- const cap=new T.Mesh(new T.CylinderGeometry(4.7,4.7,.55,16),lightStone);cap.position.y=22.3;g.add(cap);
-}
-makeMaidenTower(245,27);
-// Shirvanshahs Palace ensemble: courtyard, main hall, domes and minaret.
-function makePalace(s0,u){
- const g=new T.Group();g.position.set(cx(s0)+u,0,-s0);g.rotation.y=-Math.atan((cx(s0+1)-cx(s0-1))/2);cityGroup.add(g);
- const courtyard=box(g,31,.35,37,stone(0x9b8b72),0,.18,0);
- // surrounding palace wings
- for(const [x,z,w,d,h] of [[-10,-12,10,8,8],[10,-12,10,8,7],[0,12,24,8,9],[-14,1,6,17,6],[14,1,6,17,6]]){
-   box(g,w,h,d,lightStone,x,h/2+.3,z);box(g,w+.4,.5,d+.4,roofMat,x,h+.55,z);
-   for(let wx=-w/3;wx<=w/3;wx+=w/1.5)box(g,.8,1.5,.12,windowMat,x+wx,h*.58,z-d/2-.08);
- }
- // domed ceremonial hall
- const hall=new T.Mesh(new T.CylinderGeometry(3.5,4.2,7,12),wallMat);hall.position.set(0,4,0);g.add(hall);
- const dome=new T.Mesh(new T.SphereGeometry(3.7,12,8,0,Math.PI*2,0,Math.PI/2),roofMat);dome.position.set(0,7.5,0);g.add(dome);
- const min=new T.Mesh(new T.CylinderGeometry(.55,.9,13,10),lightStone);min.position.set(-10,6.8,12);g.add(min);
- const tip=new T.Mesh(new T.ConeGeometry(.8,2,10),roofMat);tip.position.set(-10,14.3,12);g.add(tip);
-}
-makePalace(690,-34);
-// Caravanserai courtyard landmark.
-function makeCaravanserai(s0,u){
- const g=new T.Group();g.position.set(cx(s0)+u,0,-s0);g.rotation.y=-Math.atan((cx(s0+1)-cx(s0-1))/2);cityGroup.add(g);
- box(g,22,.35,24,darkStone,0,.2,0);
- for(const [x,z] of [[-9,0],[9,0],[0,-10],[0,10]]){
-  const wing=box(g,5.5,7,21,lightStone,x,3.7,z);box(g,5.8,.45,21.4,roofMat,x,7.4,z);
-  for(let k=-1;k<=1;k++)box(g,.9,1.8,.16,windowMat,x,3.8,z+k*5);
- }
-}
-makeCaravanserai(430,25);
-// Historic mosque and small minaret.
-function makeMosque(s0,u){
- const g=new T.Group();g.position.set(cx(s0)+u,0,-s0);g.rotation.y=-Math.atan((cx(s0+1)-cx(s0-1))/2);cityGroup.add(g);
- box(g,12,6,14,lightStone,0,3,0);box(g,12.5,.45,14.5,roofMat,0,6.2,0);
- const dome=new T.Mesh(new T.SphereGeometry(3.8,12,8,0,Math.PI*2,0,Math.PI/2),roofMat);dome.position.y=6.4;g.add(dome);
- const min=new T.Mesh(new T.CylinderGeometry(.45,.7,10,9),lightStone);min.position.set(7,5,5);g.add(min);
- const top=new T.Mesh(new T.ConeGeometry(.65,1.5,9),roofMat);top.position.set(7,10.7,5);g.add(top);
-}
-makeMosque(540,-26);
-// Double Gate entrance: twin towers and lintel over a clear roadway.
-function makeDoubleGate(s0){
- const g=new T.Group();g.position.set(cx(s0),0,-s0);g.rotation.y=-Math.atan((cx(s0+1)-cx(s0-1))/2);cityGroup.add(g);
- for(const x of [-13,13]){
-  const tower=box(g,5,10,5,wallMat,x,5,0);box(g,5.8,1.1,5.8,roofMat,x,10.5,0);
-  for(const z of [-1,1])box(g,.35,2,.15,detailMat,x,5,z*2.55);
- }
- box(g,22,2.2,4,lightStone,0,10.2,0);
- for(let x=-9;x<=9;x+=3)box(g,.7,1.1,4,roofMat,x,11.8,0);
-}
-makeDoubleGate(-35);
-// Subtle historic street lamps.
-for(let s0=-120;s0<1200;s0+=55){
- for(const side of [-1,1]){
-  const g=new T.Group();g.position.set(cx(s0)+side*10.5,0,-s0);cityGroup.add(g);
-  const pole=new T.Mesh(new T.CylinderGeometry(.09,.13,4,6),detailMat);pole.position.y=2;g.add(pole);
-  const arm=box(g,.9,.12,.12,detailMat,side*.35,3.8,0);
-  const lamp=new T.Mesh(new T.SphereGeometry(.28,8,6),new T.MeshBasicMaterial({color:0xffd78a}));lamp.position.set(side*.7,3.65,0);g.add(lamp);
- }
-}
-// Start the route inside the old town; preserve the original car and controls.
-scene.fog.density=.0045;
-// ===== END ICHERISHEHER MAP =====
+// Landmark: Maiden Tower-inspired cylindrical stone tower in a small plaza.
+const tower=new T.Group();const towerBody=new T.Mesh(new T.CylinderGeometry(8,9,24,20),stone);towerBody.position.y=12;towerBody.castShadow=true;tower.add(towerBody);
+for(let y=4;y<22;y+=5){const band=new T.Mesh(new T.TorusGeometry(8.2,.22,6,32),dark);band.rotation.x=Math.PI/2;band.position.y=y;tower.add(band)}
+const towerTop=new T.Mesh(new T.CylinderGeometry(8.5,8.5,1.2,20),roof);towerTop.position.y=24;tower.add(towerTop);tower.position.set(-18,0,-38);scene.add(tower);
+// Landmark: palace courtyard and domed hall.
+const palace=block(45,-165,34,27,10,0xc8b696);
+const dome=new T.Mesh(new T.SphereGeometry(8,18,12,0,Math.PI*2,0,Math.PI/2),cityMat(0x718078));dome.position.set(45,10,-165);scene.add(dome);
+// Historic outer defensive wall and corner towers.
+for(let i=0;i<4;i++){let wall=new T.Mesh(new T.BoxGeometry(i%2?245:1.8,12,i%2?1.8:245),stone);wall.position.set(0,6,-120);scene.add(wall)}
+for(const [x,z] of [[-120,-240],[120,-240],[-120,0],[120,0]]){let t=new T.Mesh(new T.CylinderGeometry(4,4,16,12),pale);t.position.set(x,8,z);scene.add(t)}
+// Spawn at a central open lane and keep the vehicle inside the 240m district.
+x=3.5;s=120;h=0;run=0;
+// City bounds replace the mountain-road shoulder clamp.
 
 menu();
 document.getElementById('nojs').remove();
 requestAnimationFrame(loop);
-
-// Mobile pause controls and finish-distance progress indicator.
-const pausePanel=document.getElementById('pausePanel');
-const pauseBtn=document.getElementById('pauseBtn');
-let paused=false;
-pauseBtn.addEventListener('click',()=>{
-  if(!playing&&!paused)return;
-  paused=!paused;
-  if(paused)stop();
-  pausePanel.hidden=!paused;
-  pauseBtn.textContent=paused?'▶':'Ⅱ';
-});
-document.getElementById('resumeBtn').addEventListener('click',()=>{
-  if(!paused)return;
-  paused=false; playing=true; pausePanel.hidden=true; pauseBtn.textContent='Ⅱ';
-});
-document.getElementById('restartBtn').addEventListener('click',()=>{
-  paused=false; pausePanel.hidden=true; pauseBtn.textContent='Ⅱ';
-  document.getElementById('go').click();
-});
-document.getElementById('menuBtn').addEventListener('click',()=>{
-  paused=false; playing=false; stop(); pausePanel.hidden=true;
-  pauseBtn.textContent='Ⅱ'; menu(); document.getElementById('m').hidden=false;
-});
-const originalStart=document.getElementById('go').onclick;
-document.getElementById('go').onclick=function(){
-  paused=false; pausePanel.hidden=true; pauseBtn.textContent='Ⅱ';
-  originalStart();
-};
 </script></body></html>
