@@ -180,7 +180,7 @@ scene.background=col(0x9eb9c8); scene.fog=new T.Fog(col(0x9eb9c8),210,430);
 sun.position.set(-70,145,80); sun.intensity=1.75;
 const cityMaterial=(c,r=.88,m=0)=>new T.MeshStandardMaterial({color:col(c),roughness:r,metalness:m});
 const stone=cityMaterial(0xc4b295), stone2=cityMaterial(0xd5c4a7), sandstone=cityMaterial(0xa98f70), roof=cityMaterial(0x65584d), asphalt=cityMaterial(0x45494b), cobble=cityMaterial(0x88847b), glass=cityMaterial(0x283b45,.28,.35), wood=cityMaterial(0x493326), green=cityMaterial(0x31543c), cityGold=cityMaterial(0xb38a4b,.45,.55);
-const cityGround=new T.Mesh(new T.PlaneGeometry(270,270),cityMaterial(0xaaa394));ground.rotation.x=-Math.PI/2;ground.position.set(0,-.16,-120);ground.receiveShadow=true;scene.add(ground);
+const cityGround=new T.Mesh(new T.PlaneGeometry(270,270),cityMaterial(0xaaa394));cityGround.rotation.x=-Math.PI/2;cityGround.position.set(0,-.16,-120);cityGround.receiveShadow=true;scene.add(cityGround);
 function cityRoad(x1,s1,x2,s2,w=8,material=asphalt){let dx=x2-x1,dz=-(s2-s1),len=Math.hypot(dx,dz),m=new T.Mesh(new T.PlaneGeometry(w,len+1),material);m.rotation.x=-Math.PI/2;m.rotation.z=-Math.atan2(dx,dz);m.position.set((x1+x2)/2,.015,-(s1+s2)/2);m.receiveShadow=true;scene.add(m);return m}
 // Curving main route and authentic branching alley feel; every branch connects to another street.
 const spine=[[-8,4],[-4,28],[7,52],[3,76],[15,99],[8,124],[19,148],[12,174],[25,198],[19,236]];
