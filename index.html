@@ -135,7 +135,7 @@ x+=Math.sin(h)*v*dt;s+=Math.cos(h)*v*dt;if(playing){run+=Math.cos(h)*v*dt}
 let off=x-cx(s);if(Math.abs(x)>116||s<4||s>236){x=T.MathUtils.clamp(x,-116,116);s=T.MathUtils.clamp(s,4,236);v*=1-dt*2}
 if(!playing)v=0;
 for(const c of others){const cd=playing?dt:0;c.s+=c.v*cd;let d=((c.s-s+L/2)%L+L)%L-L/2;c.s=s+d;
-const px=cx(c.s)+c.lane;if(playing&&Math.abs(d)<4.4&&Math.abs(px-x)<2.1)crash()
+const px=cx(c.s)+c.lane;if(playing&&Math.abs(d)<4.4&&Math.abs(px-x)<2.1){v=Math.min(v,Math.max(7,c.v*.55));c.v*=.98;}
 c.m.visible=d>-20&&d<220;c.m.position.set(px,0,-c.s);c.m.rotation.y=-Math.atan((cx(c.s+1)-cx(c.s-1))/2);c.m.wheels.forEach(w=>w.rotation.x-=c.v*cd/.45)}
 if(s<4||s>236){s=T.MathUtils.clamp(s,4,236);v*=.5}
 me.position.set(x,0,-s);me.rotation.set(0,-h,st*v*.0015);me.wheels.forEach(w=>w.rotation.x-=v*dt/.45);me.front.forEach(p=>p.rotation.y=-st);
@@ -182,9 +182,16 @@ sun.position.set(-70,130,70); sun.intensity=1.7;
 const cityMat=(c,r=.9)=>new T.MeshStandardMaterial({color:col(c),roughness:r});
 const stone=cityMat(0xb9a58a), pale=cityMat(0xd4c3a5), roof=cityMat(0x765044), dark=cityMat(0x493b32), roadMat=cityMat(0x555454), paving=cityMat(0x9b927f);
 const floor=new T.Mesh(new T.PlaneGeometry(260,260),paving);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.12,-120);floor.receiveShadow=true;scene.add(floor);
-// Intersecting narrow streets create a small free-roam grid, enclosed by the historic wall.
-for(let q=-120;q<=120;q+=40){let a=new T.Mesh(new T.PlaneGeometry(12,250),roadMat);a.rotation.x=-Math.PI/2;a.position.set(q,.005,-120);scene.add(a);let b=new T.Mesh(new T.PlaneGeometry(250,12),roadMat);b.rotation.x=-Math.PI/2;b.position.set(0,.008,-120-q);scene.add(b);
- for(let k=-120;k<=120;k+=8){let seam=new T.Mesh(new T.BoxGeometry(.12,.025,.12),cityMat(0x77736c));seam.position.set(q+6,.025,-120-k);scene.add(seam)}}
+// Irregular old-town street network: a main winding spine, cross streets,
+// short alleys and open junctions instead of a repetitive square grid.
+function street(x1,z1,x2,z2,w=9){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz);const m=new T.Mesh(new T.PlaneGeometry(w,len+1),roadMat);m.rotation.x=-Math.PI/2;m.rotation.z=-Math.atan2(dx,dz);m.position.set((x1+x2)/2,.012,(z1+z2)/2);scene.add(m);return m}
+// Main north-south route with gentle bends.
+[[-8,-250],[-3,-205],[7,-165],[2,-125],[12,-85],[4,-45],[13,-5]].slice(0,-1).forEach((p,i,a)=>street(p[0],p[1],a[i+1][0],a[i+1][1],11));
+// Branching east-west streets and narrower alleys form irregular blocks.
+const links=[[-105,-218,2,-205,8],[-88,-180,-3,-165,7],[7,-165,92,-150,8],[-100,-132,2,-125,7],[2,-125,105,-112,8],[-92,-91,12,-85,7],[12,-85,96,-72,7],[-100,-49,4,-45,8],[4,-45,108,-30,7],[-85,-8,13,-5,8],[-58,-215,-40,-190,5],[42,-158,58,-130,5],[-48,-118,-32,-94,5],[48,-78,67,-55,5],[-55,-38,-38,-15,5]];
+links.forEach(a=>street(...a));
+// Small paved plazas at important junctions.
+for(const [x,z,r] of [[-3,-165,12],[-18,-38,15],[45,-165,19],[12,-85,10]]){const plaza=new T.Mesh(new T.CircleGeometry(r,24),paving);plaza.rotation.x=-Math.PI/2;plaza.position.set(x,.018,z);scene.add(plaza)}
 function block(x,z,w,d,height,c=0xbca98e){const g=new T.Group();const body=new T.Mesh(new T.BoxGeometry(w,height,d),cityMat(c));body.position.y=height/2;body.castShadow=body.receiveShadow=true;g.add(body);
  const r=new T.Mesh(new T.ConeGeometry(Math.max(w,d)*.72,1.5,4),roof);r.rotation.y=Math.PI/4;r.position.y=height+.65;g.add(r);
  // small dark windows and a wooden door on the street-facing side
@@ -204,6 +211,9 @@ const towerTop=new T.Mesh(new T.CylinderGeometry(8.5,8.5,1.2,20),roof);towerTop.
 // Landmark: palace courtyard and domed hall.
 const palace=block(45,-165,34,27,10,0xc8b696);
 const dome=new T.Mesh(new T.SphereGeometry(8,18,12,0,Math.PI*2,0,Math.PI/2),cityMat(0x718078));dome.position.set(45,10,-165);scene.add(dome);
+// Landmark markers make the district recognizable while driving.
+function marker(x,z,label){const board=new T.Group();const post=new T.Mesh(new T.BoxGeometry(.35,3,.35),dark);post.position.y=1.5;board.add(post);const panel=new T.Mesh(new T.BoxGeometry(5.8,1.35,.22),cityMat(0x31564e));panel.position.y=3.25;board.add(panel);const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#f4e6c8';ctx.font='bold 48px sans-serif';ctx.textAlign='center';ctx.fillText(label,256,82);const tex=new T.CanvasTexture(c);const face=new T.Mesh(new T.PlaneGeometry(5.4,1.05),new T.MeshBasicMaterial({map:tex,transparent:true}));face.position.set(0,3.25,.13);board.add(face);board.position.set(x,0,z);scene.add(board)}
+marker(-18,-18,'QIZ QALASI');marker(45,-137,'SIRVANŞAHLAR SARAYI');marker(4,-205,'QALA QAPISI');
 // Historic outer defensive wall and corner towers.
 for(let i=0;i<4;i++){let wall=new T.Mesh(new T.BoxGeometry(i%2?245:1.8,12,i%2?1.8:245),stone);wall.position.set(0,6,-120);scene.add(wall)}
 for(const [x,z] of [[-120,-240],[120,-240],[-120,0],[120,0]]){let t=new T.Mesh(new T.CylinderGeometry(4,4,16,12),pale);t.position.set(x,8,z);scene.add(t)}
