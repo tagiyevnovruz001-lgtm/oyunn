@@ -6,16 +6,38 @@ html,body{margin:0;height:100%;overflow:hidden;background:#101b22;color:#e8f1f2;
 canvas{position:fixed;inset:0}#h{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top,0px));text-shadow:0 1px 4px #000}#v{font-size:40px}
 button{position:fixed;width:68px;height:68px;border-radius:50%;border:2px solid #e8f1f280;background:#0006;color:inherit;font:inherit;touch-action:none}
 button.on{background:#ffb02e;color:#000}
-#musicBtn{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border-radius:50%;border:2px solid #fff9;background:#101820cc;color:#fff;font-size:23px;display:grid;place-items:center;cursor:pointer}#musicBtn.playing{background:#ffb02e;color:#111;border-color:#ffdf85}#musicHint{position:fixed;z-index:21;top:calc(64px + env(safe-area-inset-top,0px));right:12px;background:#101820cc;border-radius:8px;padding:5px 8px;font-size:11px;color:#fff;pointer-events:none}
 #m{position:fixed;inset:0;z-index:5;overflow:auto;touch-action:pan-y;background:#08141bcc;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 30px}#m[hidden]{display:none}
 #m button{position:static;display:block;width:100%;max-width:340px;height:auto;margin:10px auto;padding:14px;border-radius:12px;cursor:pointer}#m #go{background:#ffb02e;color:#000;font-size:20px}@media(orientation:landscape){#w{width:124px!important;height:124px!important}#h small{display:none}#v{font-size:26px!important}#h{font-size:13px}#h div{font-size:15px!important}}#h{background:#0b1016aa;border-radius:12px;padding:8px 12px;left:8px}#nav{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#0b1016bb;padding:8px 18px;border-radius:8px;white-space:nowrap;color:#ffd23a}
 button[data-k=g],button[data-k=b]{border-radius:12px;height:104px;width:64px;border:3px solid #999;background:repeating-linear-gradient(#222 0 6px,#c9ced3 6px 13px);text-shadow:0 0 4px #000,0 0 4px #000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}button[data-k=b]{height:84px}button[data-k=t]{bottom:136px!important}
-@media(orientation:portrait){#nav{top:auto;bottom:250px}}body.foot #w,body.foot button[data-k],body.foot #h #v{display:none!important}#joy{position:fixed;left:24px;bottom:28px;width:130px;height:130px;border-radius:50%;background:#0006;border:2px solid #fff8;touch-action:none;z-index:2}#joy i{position:absolute;left:38px;top:38px;width:54px;height:54px;border-radius:50%;background:#fffc;pointer-events:none}#joy[hidden]{display:none}#run{right:26px;bottom:36px;width:86px;height:86px}#run[hidden]{display:none}</style></head><body>
+@media(orientation:portrait){#nav{top:auto;bottom:250px}}body.foot #w,body.foot button[data-k],body.foot #h #v{display:none!important}#joy{position:fixed;left:24px;bottom:28px;width:130px;height:130px;border-radius:50%;background:#0006;border:2px solid #fff8;touch-action:none;z-index:2}#joy i{position:absolute;left:38px;top:38px;width:54px;height:54px;border-radius:50%;background:#fffc;pointer-events:none}#joy[hidden]{display:none}#run{right:26px;bottom:36px;width:86px;height:86px}#run[hidden]{display:none}
+#miniMap{position:fixed;left:10px;top:132px;width:132px;height:132px;z-index:3;border:2px solid #f3d49a;border-radius:12px;background:#101b22dd;box-shadow:0 2px 12px #0009;pointer-events:none}
+#miniMap canvas{position:static;width:100%;height:100%;display:block;border-radius:10px}
+#footActions{position:fixed;right:12px;bottom:28px;z-index:4;display:none;gap:8px;flex-direction:column;align-items:flex-end}
+body.foot #footActions{display:flex}
+#footActions button{position:static;width:auto;min-width:82px;height:48px;border-radius:12px;padding:0 12px;background:#18232ddd;border:2px solid #f4d08a;font-size:14px;box-shadow:0 2px 8px #0008}
+#footActions button:active,#footActions button.on{background:#e6a52c;color:#111}
+#shopHint{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);z-index:4;background:#121b22ed;border:1px solid #ffd37a;border-radius:10px;padding:9px 12px;font-size:13px;display:none;max-width:90vw;text-align:center}
+#shopHint button{position:static;width:auto;height:38px;border-radius:8px;margin-left:8px;padding:0 12px;background:#b77c20;color:#111}
+#weaponStatus{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#101820cc;padding:7px 10px;border-radius:9px;font-size:12px;display:none}
+body.foot #weaponStatus{display:block}
+@media(max-height:500px){#miniMap{top:90px;width:108px;height:108px}#footActions{bottom:10px;gap:5px}#footActions button{height:40px}}
+
+#musicToggle{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:8;width:46px;height:46px;border-radius:50%;background:#17232ddd;border:2px solid #f5d38b;font-size:20px}
+</style></head><body>
 <div id="h"><div id="v">0 km/s</div><div style="font-size:26px;color:#ffc83d">Para: <span id="p">0</span> ₼</div><div>📍 İçərişəhər: Sərbəst sürüş<span id="f" hidden></span></div><div id="nav">⬆ Qız Qalası <span id="qd"></span></div><div>Turbo <progress id="t" max="1" value="1"></progress></div><small>Direksiyonu çevir, Gaz’a basılı tut</small></div>
 <svg id="w" viewBox="-50 -50 100 100" aria-label="Direksiyon" style="position:fixed;left:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:150px;height:150px;touch-action:none;cursor:grab"><circle r="49" fill="#0005"/><circle r="42" fill="none" stroke="#1b1f22" stroke-width="12"/><circle r="48" fill="none" stroke="#e8f1f2" stroke-width="1.5"/><path d="M-40 0H40M0 0V40" stroke="#cfd6da" stroke-width="7"/><circle r="12" fill="#d8261c"/><rect x="-3" y="-48" width="6" height="12" fill="#ffb02e"/></svg>
 <button data-k="g" style="right:14px;bottom:24px">Gaz</button><button data-k="b" style="right:94px;bottom:24px">Fren</button><button data-k="t" style="right:14px;bottom:104px">Turbo</button>
 <div id="m"><h1>İçərişəhər — Açıq Dünya</h1><p id="msg">Qədim küçələrdə sərbəst sürüş. Qız qalası və qala divarlarını kəşf et.</p><h2>Paran: <span id="mp"></span> ₼</h2><div id="cars"></div><button id="go">Oyna</button></div>
-<button id="musicBtn" type="button" aria-label="Mahnını səsləndir" title="Mahnını səsləndir / dayandır">🎤</button><div id="musicHint" hidden>Mahnını başlat</div><audio id="gameMusic" src="music.mp3" preload="auto" loop></audio>
+
+<div id="miniMap"><canvas id="mapCanvas" width="264" height="264"></canvas></div>
+<audio id="bgMusic" src="music.mp3" loop preload="none"></audio><button id="musicToggle" aria-label="Musiqini başlat və ya dayandır">🎤</button>
+<div id="weaponStatus">👊 Yumruq</div>
+<div id="shopHint"></div>
+<div id="footActions">
+<button id="punchBtn">👊 Yumruq</button>
+<button id="shootBtn">🔫 Atəş</button>
+<button id="weaponBtn">Silah: yoxdur</button>
+</div>
 <div id="nojs" style="position:fixed;inset:0;z-index:9;display:flex;align-items:center;padding:24px;background:#101b22;font-size:22px;text-align:center">Oyun bu görüntüleyicide çalışmıyor. Dosyayı Chrome ile aç ya da oyunun linkini iste.</div>
 <script>/**
  * @license
@@ -147,7 +169,7 @@ if(!playing)v=0;
 for(const c of others){const cd=playing?dt:0,[xa,xb,sa,sb]=c.r,w=xb-xa,d=sb-sa;c.t=(c.t+c.v*.6*cd)%(2*(w+d));let t=c.t,px,ps_,a;
 if(t<w){px=xa+t;ps_=sa;a=Math.PI/2}else if((t-=w)<d){px=xb;ps_=sa+t;a=0}else if((t-=d)<w){px=xb-t;ps_=sb;a=-Math.PI/2}else{px=xa;ps_=sb-(t-w);a=Math.PI}
 c.m.visible=true;c.m.position.set(px,0,-ps_);c.m.rotation.y=-a;c.m.wheels.forEach(o=>o.rotation.x-=c.v*cd/.45);const gap=Math.hypot(px-x,ps_-s);if(!foot&&playing&&gap<3.2){x+=(x-px)/(gap||1)*(3.2-gap);s+=(s-ps_)/(gap||1)*(3.2-gap);v*=.9}}
-walkers(now,dt);if(!foot&&frames%12==1)for(const g of houses_)g.visible=Math.hypot(g.position.x-x,g.position.z+s)<175;
+walkers(now,dt);if(frames%8===0){drawMiniMap();showShop()}if(!foot&&frames%12==1)for(const g of houses_)g.visible=Math.hypot(g.position.x-x,g.position.z+s)<175;
 if(s<-240||s>236){s=T.MathUtils.clamp(s,-240,236);v*=.5}
 me.position.set(x,0,-s);me.rotation.set(0,-h,st*v*.0015);me.wheels.forEach(w=>w.rotation.x-=v*dt/.45);me.front.forEach(p=>p.rotation.y=-st);
 flames.forEach(f=>{f.visible=!!boost;f.scale.y=.7+R()*.6});
@@ -290,7 +312,7 @@ const jmove=e=>{if(e.pointerId!==jid)return;const b=joy.getBoundingClientRect();
 const jend=e=>{if(e&&e.pointerId!==jid)return;jid=null;jx=jy=0;knob.style.transform=''};
 joy.onpointerdown=e=>{jid=e.pointerId;joy.setPointerCapture(jid);jmove(e)};joy.onpointermove=jmove;joy.onpointerup=joy.onpointercancel=jend;
 runB.onpointerdown=()=>{running=true;runB.classList.toggle('on',true)};runB.onpointerup=runB.onpointercancel=runB.onpointerleave=()=>{running=false;runB.classList.toggle('on',false)};
-function footUI(on){document.body.classList.toggle('foot',on);joy.hidden=runB.hidden=!on;if(!on){jid=null;jx=jy=0;running=false;knob.style.transform=''}}
+function footUI(on){document.body.classList.toggle('foot',on);joy.hidden=runB.hidden=!on;if(!on)$('shopHint').style.display='none';if(!on){jid=null;jx=jy=0;running=false;knob.style.transform=''}}
 function footStep(dt,now){let fw=-jy+(key.g?1:0)-(key.b?1:0),sd=jx+(key.r?1:0)-(key.l?1:0);const len=Math.min(1,Math.hypot(fw,sd)),run_=running||key.t,sp=len<.1?0:len*(run_?10:3.8),dir=yaw+Math.atan2(sd,fw);
 if(sp){face+=Math.atan2(Math.sin(dir-face),Math.cos(dir-face))*Math.min(1,dt*12);mx+=Math.sin(dir)*sp*dt;ms+=Math.cos(dir)*sp*dt}
 for(const[ox,oz,hx,hz,a,rad]of solids.concat([[x,-s,1,2.3,-h,0]])){const dx=mx-ox,dz=-ms-oz,c=Math.cos(a),n=Math.sin(a),lx=c*dx-n*dz,lz=n*dx+c*dz,R=.45+rad,ex=lx-T.MathUtils.clamp(lx,-hx,hx),ez=lz-T.MathUtils.clamp(lz,-hz,hz),d=Math.hypot(ex,ez);if(d>=R||d<1e-4)continue;const u=ex/d*(R-d),w=ez/d*(R-d);mx+=c*u+n*w;ms-=-n*u+c*w}
@@ -309,32 +331,122 @@ return{r:[XS[c]+off,XS[c+1]-off,SS[r]+off,SS[r+1]-off],t:hs(k,9)*200,v:(1+hs(k,3
 const part=new T.Object3D();part.rotation.order='YXZ';
 function walkers(now,dt){people.forEach((p,k)=>{const[xa,xb,sa,sb]=p.r,w=xb-xa,d=sb-sa,len=2*(w+d);p.t=(p.t+p.v*dt+len)%len;let t=p.t,px,ps_,a;
 if(t<w){px=xa+t;ps_=sa;a=Math.PI/2}else if((t-=w)<d){px=xb;ps_=sa+t;a=0}else if((t-=d)<w){px=xb-t;ps_=sb;a=-Math.PI/2}else{px=xa;ps_=sb-(t-w);a=Math.PI}
-if(p.v<0)a+=Math.PI;const gap=Math.hypot(px-x,ps_-s);if(!foot&&gap<2.2){x+=(x-px)/(gap||1)*(2.2-gap);s+=(s-ps_)/(gap||1)*(2.2-gap);v*=.5}
+if(p.v<0)a+=Math.PI;
+p.px=px;p.ps_=ps_;
+if(p.downUntil&&p.downUntil>now){for(const m of[torso,head,legA,legB,armA,armB]){part.position.set(0,-1000,0);part.scale.setScalar(.001);part.updateMatrix();m.setMatrixAt(k,part.matrix)}return}
+if(p.downUntil&&p.downUntil<=now)p.downUntil=0;
+part.scale.set(1,1,1);
+const gap=Math.hypot(px-x,ps_-s);if(!foot&&gap<2.2){x+=(x-px)/(gap||1)*(2.2-gap);s+=(s-ps_)/(gap||1)*(2.2-gap);v*=.5}
 const sw=Math.sin(now/160+k)*.6,c=Math.cos(a),n=Math.sin(a);
 for(const[m,side,y,rx]of[[torso,0,.85,0],[head,0,1.78,0],[legA,-.15,.86,sw],[legB,.15,.86,-sw],[armA,-.4,1.55,-sw],[armB,.4,1.55,sw]]){part.position.set(px+c*side,y,-ps_+n*side);part.rotation.set(rx,-a,0);part.updateMatrix();m.setMatrixAt(k,part.matrix)}});
 for(const m of[torso,head,legA,legB,armA,armB])m.instanceMatrix.needsUpdate=true}
+
+
+const bgMusic=$('bgMusic'),musicToggle=$('musicToggle');
+musicToggle.onclick=async()=>{try{if(bgMusic.paused){await bgMusic.play();musicToggle.textContent='⏸️'}else{bgMusic.pause();musicToggle.textContent='🎤'}}catch(e){$('msg').textContent='Musiqi açılmadı: music.mp3 faylının index.html ilə eyni qovluqda olduğuna bax.'}};
+bgMusic.onended=()=>musicToggle.textContent='🎤';
+
+// --- Mini-xəritə, silah dükanları və piyada döyüş sistemi ---
+const mapCanvas=$('mapCanvas'), mapCtx=mapCanvas.getContext('2d');
+const mapLandmarks=[
+ {x:-21,s:46,n:'Qız Qalası',c:'#ffd34e'},
+ {x:37,s:147,n:'Şirvanşahlar',c:'#e8c49a'},
+ {x:-21,s:-167,n:'Alov qüllələri',c:'#ff8b42'},
+ {x:-122,s:8,n:'İçərişəhər divarı',c:'#d7d0bf'}
+];
+const gunShops=[
+ {x:88,s:42,n:'Silah dükanı 1'},
+ {x:-170,s:90,n:'Silah dükanı 2'}
+];
+const mapX=x=>(x+260)/420*264, mapY=s=>(240-s)/490*264;
+function drawMiniMap(){
+ const c=mapCtx;c.clearRect(0,0,264,264);c.fillStyle='#26332f';c.fillRect(0,0,264,264);
+ c.strokeStyle='#77766c';c.lineWidth=5;
+ for(const xx of XS){c.beginPath();c.moveTo(mapX(xx),0);c.lineTo(mapX(xx),264);c.stroke()}
+ for(const ss of SS){c.beginPath();c.moveTo(0,mapY(ss));c.lineTo(264,mapY(ss));c.stroke()}
+ c.fillStyle='#d8d1c1';c.font='bold 11px sans-serif';
+ for(const p of mapLandmarks){c.fillStyle=p.c;c.beginPath();c.arc(mapX(p.x),mapY(p.s),5,0,Math.PI*2);c.fill();c.fillStyle='#fff';c.fillText(p.n,mapX(p.x)+6,mapY(p.s)-5)}
+ for(const p of gunShops){c.fillStyle='#5bd4ff';c.fillRect(mapX(p.x)-5,mapY(p.s)-5,10,10);c.fillStyle='#fff';c.fillText('Silah',mapX(p.x)+6,mapY(p.s)+12)}
+ c.save();c.translate(mapX(foot?mx:x),mapY(foot?ms:s));c.rotate(-(foot?yaw:h));c.fillStyle='#ff3b30';c.beginPath();c.moveTo(0,-8);c.lineTo(5,6);c.lineTo(-5,6);c.closePath();c.fill();c.restore();
+}
+let ownedWeapons=[],activeWeapon=0,attackLock=0,shotUntil=0;
+const weaponList=[
+ {name:'Pistolet',price:150,range:23},
+ {name:'Avtomat',price:350,range:36}
+];
+function updateWeaponUI(){
+ const label=activeWeapon===0?'👊 Yumruq':weaponList[activeWeapon-1].name;
+ $('weaponStatus').textContent='⚔ '+label;
+ $('weaponBtn').textContent=activeWeapon===0?'Silah: yoxdur':'Silah: '+label;
+}
+function nearestShop(){
+ let best=null,dist=1e9;
+ for(const p of gunShops){const d=Math.hypot(mx-p.x,ms-p.s);if(d<dist){dist=d;best=p}}
+ return dist<13?{shop:best,dist}:null;
+}
+function showShop(){
+ const near=nearestShop(),el=$('shopHint');
+ if(!foot||!near){el.style.display='none';return}
+ el.style.display='block';
+ el.innerHTML='🛒 '+near.shop.n+' · ';
+ const owned=ownedWeapons.map(i=>weaponList[i].name).join(', ')||'hələ silah yoxdur';
+ el.append(document.createTextNode('Səndə: '+owned+' '));
+ weaponList.forEach((w,i)=>{
+   const b=document.createElement('button');b.textContent=w.name+' · '+w.price+' ₼';
+   b.onclick=()=>{if(ownedWeapons.includes(i)){activeWeapon=i+1;updateWeaponUI();return}
+     if(money<w.price){$('msg').textContent='Pul çatmır! '+w.price+' ₼ lazımdır.';return}
+     money-=w.price;ownedWeapons.push(i);activeWeapon=i+1;
+     try{localStorage.setItem('para',money);localStorage.setItem('weapons',JSON.stringify(ownedWeapons))}catch(e){}
+     $('p').textContent=money;updateWeaponUI();showShop();
+   };el.appendChild(b);
+ });
+}
+try{ownedWeapons=JSON.parse(localStorage.getItem('weapons')||'[]').filter(i=>i===0||i===1)}catch(e){ownedWeapons=[]}
+function knockDown(p){
+ p.downUntil=performance.now()+6500;
+}
+function attackNPC(shoot=false){
+ const now=performance.now();if(now<attackLock)return;attackLock=now+(shoot?650:450);
+ if(shoot&&activeWeapon===0){$('msg').textContent='Əvvəl silah dükanından silah al!';return}
+ if(shoot&&!ownedWeapons.includes(activeWeapon-1)){activeWeapon=0;updateWeaponUI();return}
+ const range=shoot?weaponList[activeWeapon-1].range:3.2;
+ const px=foot?mx:x,ps=foot?ms:s,dir=foot?yaw:h;
+ let target=null,best=range;
+ for(const p of people){
+   if(p.downUntil&&p.downUntil>now)continue;
+   if(p.px===undefined)continue;
+   const dx=p.px-px,dz=p.ps_-ps,d=Math.hypot(dx,dz);
+   if(d>best||d<.01)continue;
+   const dot=(Math.sin(dir)*dx+Math.cos(dir)*dz)/d;
+   if(dot< (shoot?.35:-.15))continue;
+   best=d;target=p;
+ }
+ if(target){
+   knockDown(target);
+   $('msg').textContent=shoot?'Hədəf zərərsizləşdirildi.':'Yumruq dəydi!';
+ }else if(shoot){$('msg').textContent='Hədəf nişangahda deyil.'}
+}
+$('punchBtn').onpointerdown=()=>attackNPC(false);
+$('shootBtn').onpointerdown=()=>attackNPC(true);
+$('weaponBtn').onclick=()=>{
+ if(!ownedWeapons.length){$('msg').textContent='Silah almaq üçün mavi kvadratla göstərilən dükanlara get.';return}
+ activeWeapon=activeWeapon===0?ownedWeapons[0]+1:0;updateWeaponUI();
+};
+function addGunShop(p){
+ const g=new T.Group();
+ const base=new T.Mesh(new T.BoxGeometry(9,5.5,7),cityMaterial(0x35434b));base.position.y=2.75;g.add(base);
+ const roof_=new T.Mesh(new T.BoxGeometry(9.8,.6,7.8),cityMaterial(0x20282d));roof_.position.y=5.8;g.add(roof_);
+ const signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;
+ const q=signCanvas.getContext('2d');q.fillStyle='#142a39';q.fillRect(0,0,512,128);q.fillStyle='#80dcff';q.font='bold 48px sans-serif';q.textAlign='center';q.fillText('SILAH DÜKANI',256,82);
+ const signMesh=new T.Mesh(new T.PlaneGeometry(7,1.7),new T.MeshBasicMaterial({map:new T.CanvasTexture(signCanvas),transparent:false}));
+ signMesh.position.set(0,4.8,3.56);g.add(signMesh);g.position.set(p.x,0,-p.s);scene.add(g);
+}
+gunShops.forEach(addGunShop);
+updateWeaponUI();
+
 // Spawn in the central old-town lane; free driving bounds remain within the playable district.
 x=5.6;s=112;h=Math.PI;eye.set(x,5,-s-8);run=0;
-menu();
+drawMiniMap();menu();
 document.getElementById('nojs').remove();
 requestAnimationFrame(loop);
-</script>
-<script>
-(()=>{
- const btn=document.getElementById('musicBtn');
- const audio=document.getElementById('gameMusic');
- const hint=document.getElementById('musicHint');
- let hideTimer;
- function message(text){hint.textContent=text;hint.hidden=false;clearTimeout(hideTimer);hideTimer=setTimeout(()=>hint.hidden=true,4000);}
- btn.style.zIndex='20'; hint.style.zIndex='21';
- btn.addEventListener('click',async()=>{
-   if(audio.paused){
-     try{audio.volume=1; if(!audio.src) audio.src=new URL('music.mp3',document.baseURI).href; await audio.play();btn.classList.add('playing');btn.setAttribute('aria-label','Mahnını dayandır');message('🎵 Mahnı səslənir');}
-     catch(e){console.error('Musiqi xətası:',e);message('Mahnı açılmadı: music.mp3 faylının index.html ilə eyni qovluqda olduğunu yoxla.');}
-   }else{audio.pause();btn.classList.remove('playing');btn.setAttribute('aria-label','Mahnını səsləndir');message('Mahnı dayandırıldı');}
- });
- audio.addEventListener('playing',()=>btn.classList.add('playing'));
- audio.addEventListener('pause',()=>btn.classList.remove('playing'));
- audio.addEventListener('error',()=>message('Audio faylı tapılmadı. GitHub-da music.mp3 faylını index.html ilə eyni yerdə saxla.'));
-})();
 </script></body></html>
