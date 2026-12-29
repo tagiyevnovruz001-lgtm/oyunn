@@ -10,17 +10,26 @@ button.on{background:#ffb02e;color:#000}
 #m button{position:static;display:block;width:100%;max-width:340px;height:auto;margin:10px auto;padding:14px;border-radius:12px;cursor:pointer}#m #go{background:#ffb02e;color:#000;font-size:20px}@media(orientation:landscape){#w{width:124px!important;height:124px!important}#h small{display:none}#v{font-size:26px!important}#h{font-size:13px}#h div{font-size:15px!important}}#h{background:#0b1016aa;border-radius:12px;padding:8px 12px;left:8px}#nav{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#0b1016bb;padding:8px 18px;border-radius:8px;white-space:nowrap;color:#ffd23a}
 button[data-k=g],button[data-k=b]{border-radius:12px;height:104px;width:64px;border:3px solid #999;background:repeating-linear-gradient(#222 0 6px,#c9ced3 6px 13px);text-shadow:0 0 4px #000,0 0 4px #000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}button[data-k=b]{height:84px}button[data-k=t]{bottom:136px!important}
 @media(orientation:portrait){#nav{top:auto;bottom:250px}}body.foot #w,body.foot button[data-k],body.foot #h #v{display:none!important}#joy{position:fixed;left:24px;bottom:28px;width:130px;height:130px;border-radius:50%;background:#0006;border:2px solid #fff8;touch-action:none;z-index:2}#joy i{position:absolute;left:38px;top:38px;width:54px;height:54px;border-radius:50%;background:#fffc;pointer-events:none}#joy[hidden]{display:none}#run{right:26px;bottom:36px;width:86px;height:86px}#run[hidden]{display:none}
-#miniMap{position:fixed;left:10px;top:132px;width:132px;height:132px;z-index:3;border:2px solid #f3d49a;border-radius:12px;background:#101b22dd;box-shadow:0 2px 12px #0009;pointer-events:none}
+#miniMap{position:fixed;left:158px;top:calc(10px + env(safe-area-inset-top,0px));width:88px;height:88px;z-index:6;border:2px solid #f3d49a;border-radius:12px;background:#101b22dd;box-shadow:0 2px 12px #0009;overflow:hidden}
 #miniMap canvas{position:static;width:100%;height:100%;display:block;border-radius:10px}
-#footActions{position:fixed;right:12px;bottom:28px;z-index:4;display:none;gap:8px;flex-direction:column;align-items:flex-end}
+#footActions{position:fixed;right:12px;bottom:142px;z-index:7;display:none;gap:6px;flex-direction:column;align-items:flex-end}
 body.foot #footActions{display:flex}
-#footActions button{position:static;width:auto;min-width:82px;height:48px;border-radius:12px;padding:0 12px;background:#18232ddd;border:2px solid #f4d08a;font-size:14px;box-shadow:0 2px 8px #0008}
+#footActions button{position:static;width:auto;min-width:92px;height:40px;border-radius:12px;padding:0 10px;background:#18232ddd;border:2px solid #f4d08a;font-size:13px;box-shadow:0 2px 8px #0008}
 #footActions button:active,#footActions button.on{background:#e6a52c;color:#111}
 #shopHint{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);z-index:4;background:#121b22ed;border:1px solid #ffd37a;border-radius:10px;padding:9px 12px;font-size:13px;display:none;max-width:90vw;text-align:center}
 #shopHint button{position:static;width:auto;height:38px;border-radius:8px;margin-left:8px;padding:0 12px;background:#b77c20;color:#111}
 #weaponStatus{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#101820cc;padding:7px 10px;border-radius:9px;font-size:12px;display:none}
 body.foot #weaponStatus{display:block}
-@media(max-height:500px){#miniMap{top:90px;width:108px;height:108px}#footActions{bottom:10px;gap:5px}#footActions button{height:40px}}
+@media(max-height:500px){#miniMap{width:76px;height:76px;left:145px}#footActions{bottom:116px;gap:4px}#footActions button{height:34px}}
+#largeMapPanel,#gunShopPanel{display:none;position:fixed;inset:0;z-index:20;background:#07131bf2;color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 18px;overflow:auto;touch-action:pan-y}
+.mapHead,.shopHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mapHead button,.shopHead button{position:static;width:auto;height:40px;border-radius:10px;padding:0 12px}
+#largeMapCanvas{display:block;width:min(92vw,540px);height:min(92vw,540px);max-height:58vh;object-fit:contain;margin:10px auto;border:2px solid #d5bb7a;border-radius:12px;touch-action:pan-y}
+#mapDestination{font-size:14px;text-align:center;color:#62eaff}
+#weaponChoices{display:grid;gap:8px;max-width:560px;margin:12px auto}
+.weaponRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#182a35;border:1px solid #d2b66c;border-radius:10px}
+.weaponRow button{position:static;width:auto;height:40px;border-radius:9px;padding:0 14px;background:#d29a31;color:#111}
+#gunShopPanel p{text-align:center}
 
 #musicToggle{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:8;width:46px;height:46px;border-radius:50%;background:#17232ddd;border:2px solid #f5d38b;font-size:20px}
 </style></head><body>
@@ -346,7 +355,7 @@ const bgMusic=$('bgMusic'),musicToggle=$('musicToggle');
 musicToggle.onclick=async()=>{try{if(bgMusic.paused){await bgMusic.play();musicToggle.textContent='⏸️'}else{bgMusic.pause();musicToggle.textContent='🎤'}}catch(e){$('msg').textContent='Musiqi açılmadı: music.mp3 faylının index.html ilə eyni qovluqda olduğuna bax.'}};
 bgMusic.onended=()=>musicToggle.textContent='🎤';
 
-// --- Mini-xəritə, silah dükanları və piyada döyüş sistemi ---
+// --- Mini-xəritə, marşrut, silah dükanları və piyada döyüş sistemi ---
 const mapCanvas=$('mapCanvas'), mapCtx=mapCanvas.getContext('2d');
 const mapLandmarks=[
  {x:-21,s:46,n:'Qız Qalası',c:'#ffd34e'},
@@ -356,82 +365,118 @@ const mapLandmarks=[
 ];
 const gunShops=[
  {x:88,s:42,n:'Silah dükanı 1'},
- {x:-170,s:90,n:'Silah dükanı 2'}
+ {x:-170,s:90,n:'Silah dükanı 2'},
+ {x:65,s:-120,n:'Silah dükanı 3'}
 ];
 const mapX=x=>(x+260)/420*264, mapY=s=>(240-s)/490*264;
-function drawMiniMap(){
- const c=mapCtx;c.clearRect(0,0,264,264);c.fillStyle='#26332f';c.fillRect(0,0,264,264);
- c.strokeStyle='#77766c';c.lineWidth=5;
- for(const xx of XS){c.beginPath();c.moveTo(mapX(xx),0);c.lineTo(mapX(xx),264);c.stroke()}
- for(const ss of SS){c.beginPath();c.moveTo(0,mapY(ss));c.lineTo(264,mapY(ss));c.stroke()}
- c.fillStyle='#d8d1c1';c.font='bold 11px sans-serif';
- for(const p of mapLandmarks){c.fillStyle=p.c;c.beginPath();c.arc(mapX(p.x),mapY(p.s),5,0,Math.PI*2);c.fill();c.fillStyle='#fff';c.fillText(p.n,mapX(p.x)+6,mapY(p.s)-5)}
- for(const p of gunShops){c.fillStyle='#5bd4ff';c.fillRect(mapX(p.x)-5,mapY(p.s)-5,10,10);c.fillStyle='#fff';c.fillText('Silah',mapX(p.x)+6,mapY(p.s)+12)}
- c.save();c.translate(mapX(foot?mx:x),mapY(foot?ms:s));c.rotate(-(foot?yaw:h));c.fillStyle='#ff3b30';c.beginPath();c.moveTo(0,-8);c.lineTo(5,6);c.lineTo(-5,6);c.closePath();c.fill();c.restore();
+let waypoint=null,largeMapOpen=false;
+const mapPanel=document.createElement('div');
+mapPanel.id='largeMapPanel';
+mapPanel.innerHTML='<div class="mapHead"><b>🗺️ İçərişəhər xəritəsi</b><button id="closeMap">Bağla ✕</button></div><p>Xəritədə istədiyin yerə toxun — marşrut qoyulsun.</p><canvas id="largeMapCanvas" width="840" height="840"></canvas><div id="mapDestination">Hədəf seçilməyib</div>';
+document.body.appendChild(mapPanel);
+const largeCanvas=$('largeMapCanvas'),largeCtx=largeCanvas.getContext('2d');
+function paintMap(c,large=false){
+ const w=c.canvas.width,h=c.canvas.height,scale=w/264;
+ c.clearRect(0,0,w,h);c.fillStyle='#26332f';c.fillRect(0,0,w,h);
+ c.strokeStyle='#77766c';c.lineWidth=5*scale;
+ for(const xx of XS){c.beginPath();c.moveTo(mapX(xx)*scale,0);c.lineTo(mapX(xx)*scale,h);c.stroke()}
+ for(const ss of SS){c.beginPath();c.moveTo(0,mapY(ss)*scale);c.lineTo(w,mapY(ss)*scale);c.stroke()}
+ c.font=`bold ${11*scale}px sans-serif`;c.fillStyle='#d8d1c1';
+ for(const p of mapLandmarks){c.fillStyle=p.c;c.beginPath();c.arc(mapX(p.x)*scale,mapY(p.s)*scale,5*scale,0,Math.PI*2);c.fill();c.fillStyle='#fff';c.fillText(p.n,mapX(p.x)*scale+6*scale,mapY(p.s)*scale-5*scale)}
+ for(const p of gunShops){c.fillStyle='#5bd4ff';c.fillRect((mapX(p.x)-5)*scale,(mapY(p.s)-5)*scale,10*scale,10*scale);c.fillStyle='#fff';c.fillText('Silah',mapX(p.x)*scale+6*scale,mapY(p.s)*scale+12*scale)}
+ const px=foot?mx:x,ps=foot?ms:s;
+ if(waypoint){c.strokeStyle='#42e6ff';c.lineWidth=3*scale;c.setLineDash([7*scale,5*scale]);c.beginPath();c.moveTo(mapX(px)*scale,mapY(ps)*scale);c.lineTo(mapX(waypoint.x)*scale,mapY(waypoint.s)*scale);c.stroke();c.setLineDash([]);c.fillStyle='#42e6ff';c.beginPath();c.arc(mapX(waypoint.x)*scale,mapY(waypoint.s)*scale,7*scale,0,Math.PI*2);c.fill()}
+ c.save();c.translate(mapX(px)*scale,mapY(ps)*scale);c.rotate(-(foot?yaw:h));c.fillStyle='#ff3b30';c.beginPath();c.moveTo(0,-8*scale);c.lineTo(5*scale,6*scale);c.lineTo(-5*scale,6*scale);c.closePath();c.fill();c.restore();
 }
-let ownedWeapons=[],activeWeapon=0,attackLock=0,shotUntil=0;
+function drawMiniMap(){paintMap(mapCtx);if(largeMapOpen)paintMap(largeCtx,true)}
+function openLargeMap(){largeMapOpen=true;mapPanel.style.display='block';drawMiniMap()}
+function closeLargeMap(){largeMapOpen=false;mapPanel.style.display='none'}
+$('miniMap').style.pointerEvents='auto';
+$('miniMap').style.cursor='pointer';
+$('miniMap').title='Böyük xəritəni aç';
+$('miniMap').onclick=openLargeMap;
+$('closeMap').onclick=closeLargeMap;
+largeCanvas.addEventListener('pointerdown',e=>{
+ const r=largeCanvas.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width*264,cy=(e.clientY-r.top)/r.height*264;
+ waypoint={x:cx/264*420-260,s:240-cy/264*490};
+ $('mapDestination').textContent='📍 Marşrut qoyuldu · '+Math.round(Math.hypot(waypoint.x-(foot?mx:x),waypoint.s-(foot?ms:s)))+' m';
+ drawMiniMap();
+});
 const weaponList=[
- {name:'Pistolet',price:150,range:23},
- {name:'Avtomat',price:350,range:36}
+ {name:'Pistolet',price:150,range:32,damage:1},
+ {name:'Tapança',price:220,range:28,damage:1},
+ {name:'Avtomat',price:450,range:55,damage:1},
+ {name:'Ov tüfəngi',price:600,range:25,damage:1},
+ {name:'Snayper',price:900,range:85,damage:1},
+ {name:'Qızıl avtomat',price:1400,range:65,damage:1}
 ];
+let ownedWeapons=[],activeWeapon=0,attackLock=0;
 function updateWeaponUI(){
- const label=activeWeapon===0?'👊 Yumruq':weaponList[activeWeapon-1].name;
+ const label=activeWeapon===0?'Yumruq':weaponList[activeWeapon-1].name;
  $('weaponStatus').textContent='⚔ '+label;
  $('weaponBtn').textContent=activeWeapon===0?'Silah: yoxdur':'Silah: '+label;
 }
 function nearestShop(){
  let best=null,dist=1e9;
  for(const p of gunShops){const d=Math.hypot(mx-p.x,ms-p.s);if(d<dist){dist=d;best=p}}
- return dist<13?{shop:best,dist}:null;
+ return dist<17?{shop:best,dist}:null;
 }
 function showShop(){
  const near=nearestShop(),el=$('shopHint');
  if(!foot||!near){el.style.display='none';return}
  el.style.display='block';
- el.innerHTML='🛒 '+near.shop.n+' · ';
- const owned=ownedWeapons.map(i=>weaponList[i].name).join(', ')||'hələ silah yoxdur';
- el.append(document.createTextNode('Səndə: '+owned+' '));
+ el.innerHTML='';
+ const title=document.createElement('b');title.textContent='🛒 '+near.shop.n+' — yaxınlaşdın';
+ el.appendChild(title);
+ const open=document.createElement('button');open.textContent='Mağazaya gir';open.onclick=()=>openGunShop();el.appendChild(open);
+}
+const shopPanel=document.createElement('div');shopPanel.id='gunShopPanel';
+shopPanel.innerHTML='<div class="shopHead"><b>🔫 Silah mağazası</b><button id="closeShop">Bağla ✕</button></div><p id="shopMoney"></p><div id="weaponChoices"></div>';
+document.body.appendChild(shopPanel);
+function openGunShop(){
+ shopPanel.style.display='block';$('shopMoney').textContent='Pulun: '+money+' ₼';
+ const list=$('weaponChoices');list.innerHTML='';
  weaponList.forEach((w,i)=>{
-   const b=document.createElement('button');b.textContent=w.name+' · '+w.price+' ₼';
-   b.onclick=()=>{if(ownedWeapons.includes(i)){activeWeapon=i+1;updateWeaponUI();return}
-     if(money<w.price){$('msg').textContent='Pul çatmır! '+w.price+' ₼ lazımdır.';return}
-     money-=w.price;ownedWeapons.push(i);activeWeapon=i+1;
-     try{localStorage.setItem('para',money);localStorage.setItem('weapons',JSON.stringify(ownedWeapons))}catch(e){}
-     $('p').textContent=money;updateWeaponUI();showShop();
-   };el.appendChild(b);
+  const row=document.createElement('div');row.className='weaponRow';
+  const info=document.createElement('span');info.textContent=w.name+' · '+w.range+' m · '+w.price+' ₼';row.appendChild(info);
+  const b=document.createElement('button');b.textContent=ownedWeapons.includes(i)?(activeWeapon===i+1?'Seçilib':'Götür'): 'Al';
+  b.onclick=()=>{
+   if(ownedWeapons.includes(i)){activeWeapon=i+1;updateWeaponUI();openGunShop();return}
+   if(money<w.price){$('msg').textContent='Pul çatmır! '+w.price+' ₼ lazımdır.';return}
+   money-=w.price;ownedWeapons.push(i);activeWeapon=i+1;
+   try{localStorage.setItem('para',money);localStorage.setItem('weapons',JSON.stringify(ownedWeapons))}catch(e){}
+   $('p').textContent=money;updateWeaponUI();openGunShop();
+  };
+  row.appendChild(b);list.appendChild(row);
  });
 }
-try{ownedWeapons=JSON.parse(localStorage.getItem('weapons')||'[]').filter(i=>i===0||i===1)}catch(e){ownedWeapons=[]}
-function knockDown(p){
- p.downUntil=performance.now()+6500;
-}
+$('closeShop').onclick=()=>shopPanel.style.display='none';
+try{ownedWeapons=JSON.parse(localStorage.getItem('weapons')||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<weaponList.length)}catch(e){ownedWeapons=[]}
+function knockDown(p){p.downUntil=performance.now()+6500}
 function attackNPC(shoot=false){
- const now=performance.now();if(now<attackLock)return;attackLock=now+(shoot?650:450);
- if(shoot&&activeWeapon===0){$('msg').textContent='Əvvəl silah dükanından silah al!';return}
+ const now=performance.now();if(now<attackLock)return;attackLock=now+(shoot?520:420);
+ if(shoot&&activeWeapon===0){$('msg').textContent='Əvvəl silah mağazasından silah al!';return}
  if(shoot&&!ownedWeapons.includes(activeWeapon-1)){activeWeapon=0;updateWeaponUI();return}
- const range=shoot?weaponList[activeWeapon-1].range:3.2;
+ const range=shoot?weaponList[activeWeapon-1].range:3.6;
  const px=foot?mx:x,ps=foot?ms:s,dir=foot?yaw:h;
  let target=null,best=range;
  for(const p of people){
-   if(p.downUntil&&p.downUntil>now)continue;
-   if(p.px===undefined)continue;
-   const dx=p.px-px,dz=p.ps_-ps,d=Math.hypot(dx,dz);
-   if(d>best||d<.01)continue;
-   const dot=(Math.sin(dir)*dx+Math.cos(dir)*dz)/d;
-   if(dot< (shoot?.35:-.15))continue;
-   best=d;target=p;
+  if(p.downUntil&&p.downUntil>now)continue;
+  if(p.px===undefined)continue;
+  const dx=p.px-px,dz=p.ps_-ps,d=Math.hypot(dx,dz);
+  if(d>best||d<.01)continue;
+  const dot=(Math.sin(dir)*dx+Math.cos(dir)*dz)/d;
+  if(dot<(shoot?.15:-.25))continue;
+  best=d;target=p;
  }
  if(target){
-   knockDown(target);
-   $('msg').textContent=shoot?'Hədəf zərərsizləşdirildi.':'Yumruq dəydi!';
+  knockDown(target);
+  $('msg').textContent=shoot?'💥 Atəş dəydi!':'👊 Yumruq dəydi!';
  }else if(shoot){$('msg').textContent='Hədəf nişangahda deyil.'}
 }
-$('punchBtn').onpointerdown=()=>attackNPC(false);
-$('shootBtn').onpointerdown=()=>attackNPC(true);
-$('weaponBtn').onclick=()=>{
- if(!ownedWeapons.length){$('msg').textContent='Silah almaq üçün mavi kvadratla göstərilən dükanlara get.';return}
- activeWeapon=activeWeapon===0?ownedWeapons[0]+1:0;updateWeaponUI();
-};
+$('punchBtn').onpointerdown=e=>{e.preventDefault();attackNPC(false)};
+$('shootBtn').onpointerdown=e=>{e.preventDefault();attackNPC(true)};
+$('weaponBtn').onclick=()=>{if(!ownedWeapons.length){$('msg').textContent='Silah mağazasına get və silah al.';return}activeWeapon=activeWeapon===0?ownedWeapons[0]+1:0;updateWeaponUI()};
 function addGunShop(p){
  const g=new T.Group();
  const base=new T.Mesh(new T.BoxGeometry(9,5.5,7),cityMaterial(0x35434b));base.position.y=2.75;g.add(base);
@@ -443,7 +488,6 @@ function addGunShop(p){
 }
 gunShops.forEach(addGunShop);
 updateWeaponUI();
-
 // Spawn in the central old-town lane; free driving bounds remain within the playable district.
 x=5.6;s=112;h=Math.PI;eye.set(x,5,-s-8);run=0;
 drawMiniMap();menu();
